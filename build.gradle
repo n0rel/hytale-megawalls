@@ -17,7 +17,18 @@ javadoc {
     options.addStringOption('Xdoclint:-missing', '-quiet')
 }
 
+repositories {
+    mavenCentral()
+}
+
 dependencies {
+    compileOnly 'org.projectlombok:lombok:1.18.42'
+    annotationProcessor 'org.projectlombok:lombok:1.18.42'
+
+    runtimeOnly 'org.postgresql:postgresql:42.7.3'
+
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+    implementation 'org.hibernate.orm:hibernate-core:6.5.2.Final'
     implementation(files("./HytaleServer.jar"))
 }
 
@@ -40,4 +51,32 @@ tasks.register('updatePluginManifest') {
 // Makes sure the plugin manifest is up to date.
 tasks.named('processResources') {
     dependsOn 'updatePluginManifest'
+}
+
+// Create fat JAR with all dependencies
+jar {
+    // Include all runtime dependencies
+    from {
+        configurations.runtimeClasspath.collect {
+            it.isDirectory() ? it : zipTree(it)
+        }
+    }
+
+    // Use INCLUDE for service files to preserve all provider registrations
+    filesMatching('META-INF/services/*') {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+
+    // For persistence.xml, keep the first one (ours)
+    filesMatching('META-INF/persistence.xml') {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+
+    // For other files, exclude duplicates
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    // Exclude signature files
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.RSA'
 }

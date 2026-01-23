@@ -1,0 +1,5 @@
+Group {
+    Anchor: (Width: 140, Height: 200);
+    LayoutMode: Top;
+    Padding: (Horizontal: 10);
+}

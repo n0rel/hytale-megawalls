@@ -1,0 +1,14 @@
+$C = "../Common.ui";
+
+Group {
+  Anchor: (Width: 1000, Height: 800);
+  Background: #141c26(0.95);
+  LayoutMode: Top;
+  Padding: (Full: 20);
+
+  Group #ClassBar {
+    Anchor: (Width: 800, Height: 200);
+    LayoutMode: Left;
+    
+  }
+}

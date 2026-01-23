@@ -17,6 +17,6 @@
         
     },
     "DisabledByDefault": false,
-    "Main": "org.example.plugin.ExamplePlugin",
+    "Main": "org.example.plugin.MegawallsPlugin",
     "IncludesAssetPack": true
 }
