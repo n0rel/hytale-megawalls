@@ -1,0 +1,13 @@
+services:
+  hytale:
+    restart: always
+    image: eclipse-temurin:25-jre
+    working_dir: /hytale/Server
+    command: java -jar HytaleServer.jar --assets ../Assets.zip
+    ports:
+      - "5520:5520/udp"
+    volumes:
+      - ./Assets.zip:/hytale/Assets.zip
+      - ./Server:/hytale/Server
+    environment:
+      - JAVA_OPTS=-Xms4G -Xmx4G
